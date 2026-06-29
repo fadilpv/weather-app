@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather App</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI',sans-serif;
+        }
+
+        body{
+            background:linear-gradient(135deg,#4facfe,#00f2fe);
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .container{
+            width:420px;
+            background:rgba(255,255,255,0.18);
+            backdrop-filter:blur(12px);
+            border-radius:25px;
+            padding:35px;
+            text-align:center;
+            color:white;
+            box-shadow:0 8px 32px rgba(0,0,0,.3);
+        }
+
+        h1{
+            margin-bottom:25px;
+            font-size:35px;
+            letter-spacing:1px;
+        }
+
+        form{
+            display:flex;
+            justify-content:center;
+            margin-bottom:25px;
+        }
+
+        input{
+            width:70%;
+            padding:12px;
+            border:none;
+            border-radius:30px 0 0 30px;
+            outline:none;
+            font-size:16px;
+        }
+
+        button{
+            padding:12px 20px;
+            border:none;
+            background:#0077ff;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+            border-radius:0 30px 30px 0;
+            transition:.3s;
+        }
+
+        button:hover{
+            background:#005ce6;
+        }
+
+        hr{
+            margin:20px 0;
+            border:1px solid rgba(255,255,255,.2);
+        }
+
+        .weather-box{
+            margin-top:20px;
+        }
+
+        .weather-box h2{
+            font-size:30px;
+            margin-bottom:10px;
+        }
+
+        img{
+            width:110px;
+            margin:10px 0;
+        }
+
+        p{
+            font-size:18px;
+            margin:8px 0;
+        }
+
+        .error{
+            color:#ffdddd;
+            font-size:20px;
+            font-weight:bold;
+        }
+        body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    transition:1s;
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+}
+
+/* Floating clouds */
+
+.cloud{
+    position:absolute;
+    opacity:.5;
+    animation:moveClouds linear infinite;
+}
+
+.cloud1{
+    top:10%;
+    width:250px;
+    animation-duration:40s;
+}
+
+.cloud2{
+    top:35%;
+    width:350px;
+    animation-duration:60s;
+}
+
+.cloud3{
+    top:65%;
+    width:200px;
+    animation-duration:45s;
+}
+
+@keyframes moveClouds{
+
+from{
+transform:translateX(-400px);
+}
+
+to{
+transform:translateX(150vw);
+}
+
+}
+
+    </style>
+
+</head>
+
+<body id="body">
+    <img class="cloud cloud1" src="https://pngimg.com/uploads/cloud/cloud_PNG16.png">
+
+<img class="cloud cloud2" src="https://pngimg.com/uploads/cloud/cloud_PNG27.png">
+
+<img class="cloud cloud3" src="https://pngimg.com/uploads/cloud/cloud_PNG21.png">
+
+<div class="container">
+
+<h1>🌤 Weather App</h1>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <input
+        type="text"
+        name="city"
+        placeholder="Enter City..."
+        required>
+
+    <button type="submit">
+        Search
+    </button>
+
+</form>
+
+{% if weather.error %}
+
+    <div class="error">
+        {{ weather.error }}
+    </div>
+
+{% endif %}
+
+{% if weather.city %}
+
+<div class="weather-box">
+
+    <h2>{{ weather.city }}, {{ weather.country }}</h2>
+
+    <img src="https:{{ weather.icon }}" alt="Weather Icon">
+
+    <p>🌡 Temperature : <b>{{ weather.temperature }} °C</b></p>
+
+    <p>💧 Humidity : <b>{{ weather.humidity }} %</b></p>
+
+    <p>☁ Condition : <b>{{ weather.condition }}</b></p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+<script>
+
+let condition="{{ weather.condition|lower }}";
+
+let body=document.getElementById("body");
+
+if(condition.includes("sun"))
+{
+    body.style.backgroundImage="url('https://images.unsplash.com/photo-1501973801540-537f08ccae7b')";
+}
+
+else if(condition.includes("cloud"))
+{
+    body.style.backgroundImage="url('https://images.unsplash.com/photo-1534088568595-a066f410bcda')";
+}
+
+else if(condition.includes("rain"))
+{
+    body.style.backgroundImage="url('https://images.unsplash.com/photo-1515694346937-94d85e41e6f0')";
+}
+
+else if(condition.includes("snow"))
+{
+    body.style.backgroundImage="url('https://images.unsplash.com/photo-1483664852095-d6cc6870702d')";
+}
+
+else if(condition.includes("mist") || condition.includes("fog"))
+{
+    body.style.backgroundImage="url('https://images.unsplash.com/photo-1485236715568-ddc5ee6ca227')";
+}
+
+else if(condition.includes("thunder"))
+{
+    body.style.backgroundImage="url('https://images.unsplash.com/photo-1500674425229-f692875b0ab7')";
+}
+
+else
+{
+    body.style.background="linear-gradient(135deg,#4facfe,#00f2fe)";
+}
+
+</script>
+</html>
